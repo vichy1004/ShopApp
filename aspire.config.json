@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "ShopApp.AppHost/ShopApp.AppHost.csproj"
+  }
+}

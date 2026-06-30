@@ -1,0 +1,154 @@
+<nav class="navbar">
+  <span class="navbar-brand">ShopApp</span>
+  @if(isLoggedIn) {
+    <div class="navbar-user">
+      <span class="navbar-username">{{ username }}</span>
+      <button class="btn btn--outline" (click)="logout()">Logout</button>
+    </div>
+  }
+</nav>
+@if(isLoggedIn)
+{
+  <div class="container">
+    <div class="layout-horizontal">
+      <!-- PRODOTTI -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Catalogo</span>
+        <h2 class="section-title">Products</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card card--form">
+          <h3 class="card-title">Nuovo prodotto</h3>
+          <div class="field">
+            <input class="input" [(ngModel)]="name" placeholder="Nome prodotto" />
+          </div>
+          <button class="btn btn--primary" (click)="add()">
+            <span class="btn-icon">+</span> Aggiungi
+          </button>
+        </div>
+
+        <div class="card card--list">
+          <h3 class="card-title">Lista prodotti</h3>
+          <div class="product-list">
+            @for(item of products(); track $index) {
+              <div class="product-row">
+                <div class="product-info">
+                  <span class="product-name">{{ item.name }}</span>
+                  <span class="product-id">#{{ item.id }}</span>
+                </div>
+                @if(avgRatings()[item.id] !== undefined) {
+                  <div class="rating-badge">
+                    <span class="rating-stars">★</span>
+                    <span class="rating-value">{{ avgRatings()[item.id] }}</span>
+                    <span class="rating-max">/5</span>
+                  </div>
+                } @else {
+                  <span class="no-rating">—</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--IA-->
+    <section class="section ai-section">
+        <div class="section-header">
+          <span class="section-tag">AI Assistant</span>
+          <h2 class="section-title">Consigli & Analisi</h2>
+        </div>
+
+        <div class="card card--form">
+          <h3 class="card-title">Chiedi all'AI</h3>
+
+          <textarea class="input input--textarea mb-3"
+                    rows="3"
+                    [(ngModel)]="aiPrompt"
+                    placeholder="Scrivi una domanda..."></textarea>
+
+          <button class="btn btn--primary" (click)="askAi()">Invia</button>
+
+          @if(aiResponse())
+          {
+            <div class="ai-response">
+              <h4>Risposta AI:</h4>
+              <p>{{ aiResponse() }}</p>
+            </div>
+          }
+        </div>
+      </section>
+
+    <!-- REVIEWS -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">Feedback</span>
+        <h2 class="section-title">Reviews</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card card--form">
+          <h3 class="card-title">Aggiungi recensione</h3>
+
+          <div class="field">
+            <label class="label">Product ID</label>
+            <input class="input" type="number" [(ngModel)]="productId" />
+          </div>
+
+          <div class="field">
+            <label class="label">Rating</label>
+            <div class="rating-input">
+              <input class="input input--rating" type="number" min="1" max="5" [(ngModel)]="rating" />
+              <div class="stars-display">
+                @for(s of [1,2,3,4,5]; track s) {
+                  <span [class.active]="s <= rating">★</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Testo</label>
+            <textarea class="input input--textarea" rows="3" [(ngModel)]="text" placeholder="Scrivi la tua recensione..."></textarea>
+          </div>
+
+          <button class="btn btn--primary" (click)="addReview()">
+            <span class="btn-icon">✓</span> Invia recensione
+          </button>
+        </div>
+
+        <div class="card card--list">
+          <h3 class="card-title">Tutte le recensioni</h3>
+          <div class="review-list">
+            @for(item of reviews(); track $index) {
+              <div class="review-row">
+                <div class="review-top">
+                  <span class="review-product">Prodotto #{{ item.productId }}</span>
+                  <div class="review-rating">
+                    @for(s of [1,2,3,4,5]; track s) {
+                      <span [class.lit]="s <= item.rating">★</span>
+                    }
+                  </div>
+                </div>
+                <p class="review-text">{{ item.text }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+  </div>
+}
+@else {
+  <div class="not-logged">
+    <p class="not-logged-text">Accedi per visualizzare il catalogo e lasciare recensioni.</p>
+    <div class="not-logged-actions">
+      <button class="btn btn--primary" (click)="login()">Login</button>
+      <button class="btn btn--outline" (click)="register()">Registrati</button>
+    </div>
+  </div>
+}

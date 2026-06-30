@@ -1,0 +1,11 @@
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "mongodb-config"
+  labels:
+    app.kubernetes.io/name: "shopapp-apphost"
+    app.kubernetes.io/component: "mongodb"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+data:
+  MONGO_INITDB_ROOT_USERNAME: "{{ .Values.config.mongodb.MONGO_INITDB_ROOT_USERNAME }}"

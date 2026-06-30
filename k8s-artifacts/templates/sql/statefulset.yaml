@@ -1,0 +1,47 @@
+---
+apiVersion: "apps/v1"
+kind: "StatefulSet"
+metadata:
+  name: "sql-statefulset"
+  labels:
+    app.kubernetes.io/name: "shopapp-apphost"
+    app.kubernetes.io/component: "sql"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+spec:
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: "shopapp-apphost"
+        app.kubernetes.io/component: "sql"
+        app.kubernetes.io/instance: "{{ .Release.Name }}"
+    spec:
+      containers:
+        - image: "mcr.microsoft.com/mssql/server:2022-latest"
+          name: "sql"
+          envFrom:
+            - configMapRef:
+                name: "sql-config"
+            - secretRef:
+                name: "sql-secrets"
+          ports:
+            - name: "tcp"
+              protocol: "TCP"
+              containerPort: 1433
+          volumeMounts:
+            - name: "shopapp.apphost-4bbc83d967-sql-data"
+              mountPath: "/var/opt/mssql"
+          imagePullPolicy: "IfNotPresent"
+      volumes:
+        - name: "shopapp.apphost-4bbc83d967-sql-data"
+          emptyDir: {}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: "shopapp-apphost"
+      app.kubernetes.io/component: "sql"
+      app.kubernetes.io/instance: "{{ .Release.Name }}"
+  replicas: 1
+  persistentVolumeClaimRetentionPolicy: {}
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 0
+    type: "RollingUpdate"

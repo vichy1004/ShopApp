@@ -1,0 +1,86 @@
+parameters:
+  elsa:
+    elsa_image: "elsa:latest"
+  shopapi:
+    port_http: 8080
+    shopapi_image: "shopapi:latest"
+  angular:
+    angular_image: "angular:latest"
+secrets:
+  redis:
+    REDIS_PASSWORD: ""
+  keycloak:
+    KC_BOOTSTRAP_ADMIN_PASSWORD: ""
+  sql:
+    MSSQL_SA_PASSWORD: ""
+  mongodb:
+    MONGO_INITDB_ROOT_PASSWORD: ""
+  rabbitmq:
+    RABBITMQ_DEFAULT_PASS: ""
+config:
+  keycloak:
+    KC_BOOTSTRAP_ADMIN_USERNAME: "admin"
+    KC_HEALTH_ENABLED: "true"
+    KC_FEATURES: "opentelemetry"
+    KC_HOSTNAME: "localhost"
+    KC_HOSTNAME_ADMIN_URL: "http://localhost:8080"
+    KC_HOSTNAME_STRICT: "false"
+    KC_HOSTNAME_STRICT_HTTPS: "false"
+    KC_HOSTNAME_URL: "http://localhost:8080"
+    KC_HTTP_ENABLED: "true"
+    KC_PROXY: "edge"
+  sql:
+    ACCEPT_EULA: "Y"
+  mongodb:
+    MONGO_INITDB_ROOT_USERNAME: "admin"
+  rabbitmq:
+    RABBITMQ_DEFAULT_USER: "guest"
+  elsa:
+    OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+    ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    HTTP_PORTS: "5001"
+    ELSADB_HOST: "sql-service"
+    ELSADB_PORT: "1433"
+    ELSADB_USERNAME: "sa"
+    ELSADB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://sql-service:1433;databaseName=ElsaDb;trustServerCertificate=true"
+    ELSADB_DATABASENAME: "ElsaDb"
+    RABBITMQ_HOST: "rabbitmq-service"
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USERNAME: "guest"
+    ASPNETCORE_ENVIRONMENT: "Development"
+    HOSTING__BASEURL: "http://localhost:16000"
+  shopapi:
+    OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "in_memory"
+    ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    SHOPAPPDB_HOST: "sql-service"
+    SHOPAPPDB_PORT: "1433"
+    SHOPAPPDB_USERNAME: "sa"
+    SHOPAPPDB_JDBCCONNECTIONSTRING: "jdbc:sqlserver://sql-service:1433;databaseName=ShopAppDb;trustServerCertificate=true"
+    SHOPAPPDB_DATABASENAME: "ShopAppDb"
+    REVIEWSDB_HOST: "mongodb-service"
+    REVIEWSDB_PORT: "27017"
+    REVIEWSDB_USERNAME: "admin"
+    REVIEWSDB_AUTHENTICATIONDATABASE: "admin"
+    REVIEWSDB_AUTHENTICATIONMECHANISM: "SCRAM-SHA-256"
+    REVIEWSDB_DATABASENAME: "reviewsdb"
+    REDIS_HOST: "redis-service"
+    REDIS_PORT: "6379"
+    CHAT_URI: "https://models.github.ai/inference"
+    CHAT_MODELNAME: "openai/gpt-4o-mini"
+    RABBITMQ_HOST: "rabbitmq-service"
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USERNAME: "guest"
+    KEYCLOAK_HTTP: "http://keycloak-service:8080"
+    services__keycloak__http__0: "http://keycloak-service:8080"
+    KEYCLOAK_MANAGEMENT: "http://keycloak-service:9000"
+    services__keycloak__http__1: "http://keycloak-service:9000"
+  grafana:
+    GF_DATASOURCES_DEFAULT_ACCESS: "proxy"
+    GF_DATASOURCES_DEFAULT_ISDEFAULT: "true"
+    GF_DATASOURCES_DEFAULT_NAME: "Prometheus"
+    GF_DATASOURCES_DEFAULT_TYPE: "prometheus"
+    GF_DATASOURCES_DEFAULT_URL: "http://prometheus:9090"
+    GF_SECURITY_ADMIN_PASSWORD: "admin"
+  angular:
+    SHOPAPI_METRICS: "http://shopapi-service:8000"
+    services__shopapi__http__1: "http://shopapi-service:8000"

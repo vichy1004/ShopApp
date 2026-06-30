@@ -1,0 +1,16 @@
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "grafana-config"
+  labels:
+    app.kubernetes.io/name: "shopapp-apphost"
+    app.kubernetes.io/component: "grafana"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+data:
+  GF_DATASOURCES_DEFAULT_ACCESS: "{{ .Values.config.grafana.GF_DATASOURCES_DEFAULT_ACCESS }}"
+  GF_DATASOURCES_DEFAULT_ISDEFAULT: "{{ .Values.config.grafana.GF_DATASOURCES_DEFAULT_ISDEFAULT }}"
+  GF_DATASOURCES_DEFAULT_NAME: "{{ .Values.config.grafana.GF_DATASOURCES_DEFAULT_NAME }}"
+  GF_DATASOURCES_DEFAULT_TYPE: "{{ .Values.config.grafana.GF_DATASOURCES_DEFAULT_TYPE }}"
+  GF_DATASOURCES_DEFAULT_URL: "{{ .Values.config.grafana.GF_DATASOURCES_DEFAULT_URL }}"
+  GF_SECURITY_ADMIN_PASSWORD: "{{ .Values.config.grafana.GF_SECURITY_ADMIN_PASSWORD }}"

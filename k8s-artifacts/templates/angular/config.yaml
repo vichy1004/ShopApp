@@ -1,0 +1,16 @@
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "angular-config"
+  labels:
+    app.kubernetes.io/name: "shopapp-apphost"
+    app.kubernetes.io/component: "angular"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+data:
+  SHOPAPI_HTTP: "http://shopapi-service:{{ .Values.parameters.shopapi.port_http }}"
+  services__shopapi__http__0: "http://shopapi-service:{{ .Values.parameters.shopapi.port_http }}"
+  SHOPAPI_HTTPS: "https://shopapi-service:{{ .Values.parameters.shopapi.port_http }}"
+  services__shopapi__https__0: "https://shopapi-service:{{ .Values.parameters.shopapi.port_http }}"
+  SHOPAPI_METRICS: "{{ .Values.config.angular.SHOPAPI_METRICS }}"
+  services__shopapi__http__1: "{{ .Values.config.angular.services__shopapi__http__1 }}"

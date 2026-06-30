@@ -1,0 +1,15 @@
+.azure
+
+# Node
+ShopApp.Web/node_modules/
+ShopApp.Web/.angular/
+ShopApp.Web/dist/
+
+# .NET
+**/bin
+**/obj
+
+# Visual Studio
+.vs/
+*.user
+*.suo

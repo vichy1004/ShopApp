@@ -1,0 +1,23 @@
+---
+apiVersion: "v1"
+kind: "ConfigMap"
+metadata:
+  name: "elsa-config"
+  labels:
+    app.kubernetes.io/name: "shopapp-apphost"
+    app.kubernetes.io/component: "elsa"
+    app.kubernetes.io/instance: "{{ .Release.Name }}"
+data:
+  OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: "{{ .Values.config.elsa.OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY }}"
+  ASPNETCORE_FORWARDEDHEADERS_ENABLED: "{{ .Values.config.elsa.ASPNETCORE_FORWARDEDHEADERS_ENABLED }}"
+  HTTP_PORTS: "{{ .Values.config.elsa.HTTP_PORTS }}"
+  ELSADB_HOST: "{{ .Values.config.elsa.ELSADB_HOST }}"
+  ELSADB_PORT: "{{ .Values.config.elsa.ELSADB_PORT }}"
+  ELSADB_USERNAME: "{{ .Values.config.elsa.ELSADB_USERNAME }}"
+  ELSADB_JDBCCONNECTIONSTRING: "{{ .Values.config.elsa.ELSADB_JDBCCONNECTIONSTRING }}"
+  ELSADB_DATABASENAME: "{{ .Values.config.elsa.ELSADB_DATABASENAME }}"
+  RABBITMQ_HOST: "{{ .Values.config.elsa.RABBITMQ_HOST }}"
+  RABBITMQ_PORT: "{{ .Values.config.elsa.RABBITMQ_PORT }}"
+  RABBITMQ_USERNAME: "{{ .Values.config.elsa.RABBITMQ_USERNAME }}"
+  ASPNETCORE_ENVIRONMENT: "{{ .Values.config.elsa.ASPNETCORE_ENVIRONMENT }}"
+  HOSTING__BASEURL: "{{ .Values.config.elsa.HOSTING__BASEURL }}"
